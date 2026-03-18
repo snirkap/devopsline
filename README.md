@@ -202,15 +202,15 @@ Edit `~/.claude/devopsline.json`:
 Claude Code pipes JSON session data to your statusline script via stdin. The JSON includes model info, token counts, cost, and workspace path.
 
 ```
-┌─────────────┐    JSON stdin    ┌──────────────────┐    stdout    ┌──────────┐
-│ Claude Code  │ ──────────────► │ statusline.py    │ ──────────► │ Terminal │
-│   Session    │                 │                  │             │  Status  │
-└─────────────┘                 │  + kubectl       │             │   Bar    │
-                                │  + aws cli       │             └──────────┘
-                                │  + terraform     │
-                                │  + docker        │
-                                │  + argocd        │
-                                └──────────────────┘
+┌──────────────┐  JSON stdin  ┌──────────────────┐  stdout  ┌──────────┐
+│  Claude Code │ ───────────► │  statusline.py   │ ───────► │ Terminal │
+│   Session    │              │                  │          │  Status  │
+└──────────────┘              │  + kubectl       │          │   Bar    │
+                              │  + aws cli       │          └──────────┘
+                              │  + terraform     │
+                              │  + docker        │
+                              │  + argocd        │
+                              └──────────────────┘
 ```
 
 The script:
