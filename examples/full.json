@@ -1,0 +1,24 @@
+{
+  "widgets": {
+    "claude_model": true,
+    "context_usage": true,
+    "cost": true,
+    "git": true,
+    "kubernetes": true,
+    "aws": true,
+    "terraform": true,
+    "argocd": true,
+    "docker": true
+  },
+  "layout": {
+    "separator": " │ ",
+    "lines": 2,
+    "line1": ["kubernetes", "aws", "terraform", "docker", "argocd"],
+    "line2": ["claude_model", "context_usage", "cost", "git"]
+  },
+  "context_thresholds": {
+    "green": 50,
+    "yellow": 70,
+    "orange": 85
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "widgets": {
+    "claude_model": true,
+    "context_usage": true,
+    "cost": false,
+    "git": false,
+    "kubernetes": true,
+    "aws": true,
+    "terraform": false,
+    "argocd": false,
+    "docker": false
+  },
+  "layout": {
+    "separator": " │ ",
+    "lines": 1,
+    "line1": ["kubernetes", "aws", "claude_model", "context_usage"]
+  }
+}
