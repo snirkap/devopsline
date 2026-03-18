@@ -311,7 +311,3 @@ PRs welcome! Some ideas for new widgets:
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
----
-
-Built with ☕ and Claude Code by a DevOps engineer who got tired of deploying to prod by accident.
