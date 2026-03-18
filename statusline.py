@@ -181,7 +181,7 @@ def widget_context_usage(data: dict, config: dict) -> str:
 # ─── Widget: Cost ────────────────────────────────────────────────────────────
 
 def widget_cost(data: dict) -> str:
-    cost_usd = data.get("cost_usd", 0)
+    cost_usd = data.get("cost", {}).get("total_cost_usd", 0) or data.get("cost_usd", 0)
     if cost_usd and cost_usd > 0:
         if cost_usd < 1:
             return C.colored(f"💰 ${cost_usd:.3f}", C.GREEN)
@@ -274,14 +274,19 @@ def widget_aws(data: dict) -> str:
     region = os.environ.get("AWS_REGION", "") or os.environ.get("AWS_DEFAULT_REGION", "")
 
     # Try to get from AWS config if not in env
-    if not profile and not region:
-        if not cmd_exists("aws"):
+    if not cmd_exists("aws"):
+        if not profile and not region:
             return ""
-        # Check if any credentials are configured
-        caller = run_cmd(["aws", "sts", "get-caller-identity", "--query", "Account", "--output", "text"])
-        if not caller:
-            return ""
-        profile = "default"
+    else:
+        if not profile:
+            caller = run_cmd(["aws", "sts", "get-caller-identity", "--query", "Account", "--output", "text"])
+            if not caller:
+                if not region:
+                    return ""
+            else:
+                profile = "default"
+        if not region:
+            region = run_cmd(["aws", "configure", "get", "region"]) or ""
 
     if not profile and not region:
         return ""

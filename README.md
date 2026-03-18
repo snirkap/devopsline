@@ -6,7 +6,7 @@
 > This one also shows which Kubernetes cluster you're about to deploy to.
 
 <p align="center">
-  <img src="assets/demo.svg" alt="devopsline demo" width="900">
+  <img src="assets/image.png" alt="devopsline demo" width="800">
 </p>
 
 ---
@@ -233,17 +233,20 @@ All subprocess calls have a **2-second timeout** — if a tool hangs, the widget
 
 ### AWS
 - Reads `AWS_PROFILE` and `AWS_REGION` / `AWS_DEFAULT_REGION` from environment
-- Falls back to `aws sts get-caller-identity` if no env vars set
+- Falls back to `aws configure get region` for region when env vars aren't set
+- Falls back to `aws sts get-caller-identity` for profile detection
 
 ### Terraform
 - Only shows when `.terraform/` directory or `*.tf` files exist in CWD
 - Runs `terraform workspace show` to get active workspace
 
 ### ArgoCD
-- Auto-detects app name from git repo name
+- Auto-detects app name from current git repo name (e.g. repo `my-api` → looks up ArgoCD app `my-api`)
+- Override with `"argocd": {"app_name": "custom-name"}` in config
 - Shows both sync status (Synced/OutOfSync) and health (Healthy/Degraded)
 
 ### Docker
+- Shows which Docker daemon you're targeting (local `default`, remote host, etc.)
 - Hides when context is `default` and no containers are running
 - Shows running container count
 
