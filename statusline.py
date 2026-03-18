@@ -79,6 +79,11 @@ DEFAULT_CONFIG = {
         "orange": 85,
         # above 85 = red
     },
+    "cost_thresholds": {
+        "green": 1,
+        "yellow": 5,
+        # above 5 = red
+    },
 }
 
 
@@ -180,15 +185,17 @@ def widget_context_usage(data: dict, config: dict) -> str:
 
 # ─── Widget: Cost ────────────────────────────────────────────────────────────
 
-def widget_cost(data: dict) -> str:
+def widget_cost(data: dict, config: dict) -> str:
     cost_usd = data.get("cost", {}).get("total_cost_usd", 0) or data.get("cost_usd", 0)
     if cost_usd and cost_usd > 0:
-        if cost_usd < 1:
-            return C.colored(f"💰 ${cost_usd:.3f}", C.GREEN)
-        elif cost_usd < 5:
-            return C.colored(f"💰 ${cost_usd:.2f}", C.YELLOW)
+        thresholds = config.get("cost_thresholds", DEFAULT_CONFIG["cost_thresholds"])
+        fmt = f"${cost_usd:.3f}" if cost_usd < 1 else f"${cost_usd:.2f}"
+        if cost_usd < thresholds["green"]:
+            return C.colored(f"💰 {fmt}", C.GREEN)
+        elif cost_usd < thresholds["yellow"]:
+            return C.colored(f"💰 {fmt}", C.YELLOW)
         else:
-            return C.colored(f"💰 ${cost_usd:.2f}", C.BR_RED)
+            return C.colored(f"💰 {fmt}", C.BR_RED)
     return ""
 
 
@@ -428,7 +435,7 @@ def widget_docker(data: dict) -> str:
 WIDGET_MAP = {
     "claude_model": lambda data, cfg: widget_claude_model(data),
     "context_usage": lambda data, cfg: widget_context_usage(data, cfg),
-    "cost": lambda data, cfg: widget_cost(data),
+    "cost": lambda data, cfg: widget_cost(data, cfg),
     "git": lambda data, cfg: widget_git(data),
     "kubernetes": lambda data, cfg: widget_kubernetes(data),
     "aws": lambda data, cfg: widget_aws(data),

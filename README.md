@@ -195,6 +195,17 @@ Edit `~/.claude/devopsline.json`:
 }
 ```
 
+**Cost thresholds** — customize when the cost changes color (in USD):
+```json
+{
+  "cost_thresholds": {
+    "green": 1,
+    "yellow": 5
+  }
+}
+```
+Below `green` → green, between `green` and `yellow` → yellow, above `yellow` → red.
+
 ---
 
 ## How It Works
