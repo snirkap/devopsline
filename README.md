@@ -1,5 +1,7 @@
 # ☸️ devopsline
 
+[![gitcgr](https://gitcgr.com/badge/snirkap/devopsline.svg)](https://gitcgr.com/snirkap/devopsline)
+
 **A DevOps-focused status line for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — because `kubectl apply` to the wrong cluster at 3 AM is not a vibe.**
 
 > Every Claude Code statusline shows model name and token count.  
